@@ -24,13 +24,13 @@ if (err) {
 
 //cadastrar novos produtos
 router.post('/cadastrar', (req, res) => {
-    const { nome, quantidade, valor_unitario, categoria } = req.body;
-    if (!nome || quantidade == null || valor_unitario == null || !categoria) {
-            return res.status(400).json({ error: 'Payload inválido. Campos obrigatórios: nome, quantidade, valor_unitario, categoria' });
+    const { nome, quantidade, valor_unitario, categoria, unidade_medida } = req.body;
+    if (!nome || quantidade == null || valor_unitario == null || unidade_medida == null || !categoria) {
+            return res.status(400).json({ error: 'Payload inválido. Campos obrigatórios: nome, quantidade, valor_unitario, categoria, unidade_medida' });
         }
         db.query(
-            'INSERT INTO produtos (nome, valor_unitario, quantidade, categoria) VALUES (?, ?, ?, ?)',
-            [nome, valor_unitario, quantidade, categoria],
+            'INSERT INTO produtos (nome, valor_unitario, quantidade, categoria, unidade_medida) VALUES (?, ?, ?, ?, ?)',
+            [nome, valor_unitario, quantidade, categoria, unidade_medida],
             (err, results) => {
                 if (err) {
                     return res.status(500).json({ error: 'Erro ao cadastrar produto' });
